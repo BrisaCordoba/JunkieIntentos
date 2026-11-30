@@ -4,15 +4,13 @@ class Fondo {
   PVector xy;
 
 
-  Fondo(){
-  ancho = width;
-  alto = height;
-  xy = new PVector(0, 0);
-}
-
-  void mostrar(){
-  image(ciudadog, 0, 0);
+  Fondo() {
+    ancho = width;
+    alto = height;
+    xy = new PVector(0, 0);
   }
 
-
+  void mostrar() {
+    image(ciudadog, 0, 0);
+  }
 }
