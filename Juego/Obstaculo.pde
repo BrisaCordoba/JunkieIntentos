@@ -3,8 +3,7 @@ class Obstaculo {
   float alto;
   PVector posInicial;
   PVector posFinal;
-  
-  
+
   float left;
   float right;
   float arriba;
@@ -17,8 +16,8 @@ class Obstaculo {
     posFinal = new PVector(xFinal*relacionWfondo, yFinal*relacionHfondo);
     ancho = (xFinal - xInicial)*relacionWfondo;
     alto = (yFinal - yInicial)*relacionHfondo;
-    
-    
+
+
     left = xInicial;
     right = xInicial + ancho;
     arriba = yInicial;
@@ -28,7 +27,7 @@ class Obstaculo {
   void mostrar() {
     fill(c);
     rect(posInicial.x, posInicial.y, ancho, alto);
-    
-     c = color(255, 0, 255, 40);
-}
+
+    c = color(255, 0, 255, 40);
+  }
 }
