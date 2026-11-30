@@ -1,68 +1,94 @@
+int nivel = 0; // 0 = menu, 1 = botellas, 2 = policia, 3 = jesus                                         
+
 PImage fisura;
 PImage ciudadog;
 PImage poli;
 PImage jesus;
+PImage vino;
+
 ArrayList <Obstaculo> obstaculos;
+ArrayList <Botella> listaBotellas;
+ArrayList <PVector> recorrido;
+
 boolean is_w = false;
 boolean is_a = false;
 boolean is_s = false;
 boolean is_d = false;
 
 float relacionWfondo=0, relacionHfondo=0;
+
 Jugador jugador;
 Fondo fondo;
 Policia policia;
 Jesus jesusim;
+Botella botellas;
 
 void setup() {
   fullScreen();
-   //size(800,600);
-  jugador = new Jugador();
-  fondo = new Fondo();
-  policia = new Policia();
-  jesusim = new Jesus();
+  //size(800,600);
 
   fisura = loadImage("fisura.png");
-
+  vino = loadImage("vino.png");
   ciudadog = loadImage("ciudadog.jpg");
+  poli = loadImage("poli.png");
+  jesus = loadImage("jesus.png");
 
   relacionWfondo =  float(width)/float(ciudadog.width);
   relacionHfondo =  float(height)/float(ciudadog.height);
 
-  println(relacionWfondo, relacionHfondo);
-  ciudadog.resize(width, height);
+  jugador = new Jugador();
+  fondo = new Fondo();
+  policia = new Policia();
+  jesusim = new Jesus();
+  botellas = new Botella();
 
-  poli = loadImage("poli.png");
-  
-  jesus = loadImage("jesus.png");
+  recorrido = new ArrayList<PVector>();
+  recorrido.add(new PVector(135 * relacionWfondo, 100 * relacionHfondo));
+  recorrido.add(new PVector(415 * relacionWfondo, 100 * relacionHfondo));
+  recorrido.add(new PVector(415 * relacionWfondo, 445 * relacionHfondo));
+  recorrido.add(new PVector(720 * relacionWfondo, 445 * relacionHfondo));
+  recorrido.add(new PVector(720 * relacionWfondo, 100 * relacionHfondo));
+  // println(relacionWfondo, relacionHfondo);
+  ciudadog.resize(width, height);
 
   obstaculos = new ArrayList<Obstaculo>();
   Crearmapadeobstaculos();
+  crearBotellas();
 }
+
+
+
+
 void draw() {
   //  println(mouseX, mouseY);
   background(255);
   fondo.mostrar();
   
   jugador.actualizar();
-  
+
   boolean JugadorChoca = false;
-  for (Obstaculo o : obstaculos) {
-    JugadorChoca = jugador.colisionaObs(o)||JugadorChoca;
-       if ( jugador.colisionaObs(o)) o.c= color(0); //println(jugador.pos.x, jugador.pos.y,jugador.ancho, jugador.alto, o.posInicial.x, o.posInicial.y );
+  for (Obstaculo o : obstaculos) { //pasa por toda la arraylist
+    JugadorChoca = jugador.colisionaObs(o)||JugadorChoca; //si choca jugadorchoca = true
+    if ( jugador.colisionaObs(o)) o.c= color(0);  //le cambia el color
+
+    //println(jugador.pos.x, jugador.pos.y,jugador.ancho, jugador.alto, o.posInicial.x, o.posInicial.y );
   }
-  if (JugadorChoca) jugador.pos.sub(jugador.vel);
-  
+  if (JugadorChoca) jugador.pos.sub(jugador.vel); //saca la velocidad
   jugador.mostrar(JugadorChoca);
 
   policia.actualizar();
   policia.mostrar();
+
   
   jesusim.actualizar();
   jesusim.mostrar();
 
   for (Obstaculo o : obstaculos) {
     o.mostrar();
+  }
+  for (Botella b : listaBotellas) {
+    b.mostrar();
+    b.Recolectar(jugador);
   }
 }
 void keyPressed() {
