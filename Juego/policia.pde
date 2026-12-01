@@ -43,7 +43,7 @@ class Policia {
       objetivoY = jugador.pos.y;
       vx = velPer;
     } else {
-      PVector destino = recorrido.get(indice); // toma el punto actual de recorrido
+      PVector destino = recorridoPoli.get(indice); // toma el punto actual de recorrido
       objetivoX = destino.x;
       objetivoY = destino.y;
       vx = 3.5; // vuelve a la velocidad normal
@@ -62,7 +62,7 @@ class Policia {
         pos.x = pos.x - origX;
         pos.y = pos.y - origY;
 
-        pos.add(vel);
+    //    pos.add(vel);
         if (chocaObstaculo()) {
           pos.sub(vel);
           vel.x = -vel.x;
@@ -91,14 +91,14 @@ class Policia {
         vel.y = 0;
         if (!persecucion) { // si llego al punto pasa al siguiente
           indice = indice + 1;
-          if (indice >= recorrido.size()) {
+          if (indice >= recorridoPoli.size()) {
             indice = 0;
           }
         }
       }
 
       // avanza y si choca retrocede y empieza a esquivar
-      pos.add(vel);
+  //    pos.add(vel);
       if (chocaObstaculo()) {
         pos.sub(vel);
 
