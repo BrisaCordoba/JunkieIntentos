@@ -1,4 +1,4 @@
-int nivel = 0; // 0 = menu, 1 = botellas, 2 = policia, 3 = jesus                                         
+int nivel = 0; // 0 = menu, 1 = botellas, 2 = policia, 3 = jesus
 
 PImage fisura;
 PImage ciudadog;
@@ -8,7 +8,9 @@ PImage vino;
 
 ArrayList <Obstaculo> obstaculos;
 ArrayList <Botella> listaBotellas;
-ArrayList <PVector> recorrido;
+ArrayList <PVector> recorridoPoli;
+ArrayList <PVector> recorridoJesus;
+
 
 boolean is_w = false;
 boolean is_a = false;
@@ -16,6 +18,7 @@ boolean is_s = false;
 boolean is_d = false;
 
 float relacionWfondo=0, relacionHfondo=0;
+boolean fin = false;
 
 Jugador jugador;
 Fondo fondo;
@@ -41,13 +44,26 @@ void setup() {
   policia = new Policia();
   jesusim = new Jesus();
   botellas = new Botella();
+  
+  
+  recorridoPoli = new ArrayList<PVector>();
+  recorridoPoli.add(new PVector(135 * relacionWfondo, 100 * relacionHfondo));
+  recorridoPoli.add(new PVector(415 * relacionWfondo, 100 * relacionHfondo));
+  recorridoPoli.add(new PVector(415 * relacionWfondo, 445 * relacionHfondo));
+  recorridoPoli.add(new PVector(720 * relacionWfondo, 445 * relacionHfondo));
+  recorridoPoli.add(new PVector(720 * relacionWfondo, 100 * relacionHfondo));
 
-  recorrido = new ArrayList<PVector>();
-  recorrido.add(new PVector(135 * relacionWfondo, 100 * relacionHfondo));
-  recorrido.add(new PVector(415 * relacionWfondo, 100 * relacionHfondo));
-  recorrido.add(new PVector(415 * relacionWfondo, 445 * relacionHfondo));
-  recorrido.add(new PVector(720 * relacionWfondo, 445 * relacionHfondo));
-  recorrido.add(new PVector(720 * relacionWfondo, 100 * relacionHfondo));
+  recorridoJesus = new ArrayList<PVector>();
+  recorridoJesus.add(new PVector(725 * relacionWfondo, 120 * relacionHfondo));
+  recorridoJesus.add(new PVector(725 * relacionWfondo, 460 * relacionHfondo));
+  recorridoJesus.add(new PVector(415 * relacionWfondo, 460 * relacionHfondo));
+  recorridoJesus.add(new PVector(415 * relacionWfondo, 780 * relacionHfondo));
+  recorridoJesus.add(new PVector(130 * relacionWfondo, 780 * relacionHfondo));
+  recorridoJesus.add(new PVector(135 * relacionWfondo, 105 * relacionHfondo));
+  recorridoJesus.add(new PVector(1000 * relacionWfondo, 105 * relacionHfondo));
+  recorridoJesus.add(new PVector(1000 * relacionWfondo, 780 * relacionHfondo));
+  recorridoJesus.add(new PVector(725 * relacionWfondo, 780 * relacionHfondo));
+
   // println(relacionWfondo, relacionHfondo);
   ciudadog.resize(width, height);
 
@@ -57,13 +73,17 @@ void setup() {
 }
 
 
-
-
 void draw() {
-  //  println(mouseX, mouseY);
+  // println(mouseX, mouseY);
   background(255);
   fondo.mostrar();
-  
+  if (fin) {
+    textSize(120);
+    fill(255, 0, 0);
+    text("atrapadaa", width / 5 * relacionWfondo, height * 0.10 * relacionHfondo);
+    return;
+  }
+
   jugador.actualizar();
 
   boolean JugadorChoca = false;
@@ -78,8 +98,10 @@ void draw() {
 
   policia.actualizar();
   policia.mostrar();
+  if (policia.atrapaJugador()) {
+    fin = true;
+  }
 
-  
   jesusim.actualizar();
   jesusim.mostrar();
 
@@ -138,3 +160,4 @@ void   Crearmapadeobstaculos() {
   obstaculos.add(new Obstaculo(773, 819, 946, 927));
   obstaculos.add(new Obstaculo(1046, 819, 1135, 927));
 }
+
