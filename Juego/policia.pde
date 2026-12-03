@@ -62,7 +62,7 @@ class Policia {
         pos.x = pos.x - origX;
         pos.y = pos.y - origY;
 
-    //    pos.add(vel);
+       pos.add(vel);
         if (chocaObstaculo()) {
           pos.sub(vel);
           vel.x = -vel.x;
@@ -98,7 +98,7 @@ class Policia {
       }
 
       // avanza y si choca retrocede y empieza a esquivar
-  //    pos.add(vel);
+     pos.add(vel);
       if (chocaObstaculo()) {
         pos.sub(vel);
 
