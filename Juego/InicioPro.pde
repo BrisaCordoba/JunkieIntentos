@@ -78,61 +78,165 @@ void draw() {
   // println(mouseX, mouseY);
   background(255);
   fondo.mostrar();
-  
-  if (fin) {
-    textSize(120);
-    fill(255, 0, 0);
-    text("atrapadaa", width / 5 * relacionWfondo, height * 0.10 * relacionHfondo);
+
+  if (nivel == 0) {
+    noStroke();
+    fill(0, 170);
+    rect(0, 0, width, height);
+
+    fill(255);
+    textSize(90);
+    text("MENU", width / 2, height * 0.30);
+
+    if (mouseX > width / 2 - 150 && mouseX < width / 2 + 150 &&
+      mouseY > height * 0.55 && mouseY < height * 0.55 + 90) {
+      fill(255, 200, 0);
+    } else {
+      fill(255);
+    }
+    stroke(0);
+    strokeWeight(4);
+    rect(width / 2 - 150, height * 0.55, 300, 90, 15);
+
+    fill(0);
+    noStroke();
+    textSize(48);
+    text("JUGAR", width / 2, height * 0.55 + 45);
+
+    strokeWeight(1);
     return;
   }
-  if (gano) {
+  if (fin || gano) {
     textSize(120);
-    fill(0, 255, 0);
-    text("gano", width / 5 * relacionWfondo, height * 0.10 * relacionHfondo);
+    if (fin) {
+      fill(255, 0, 0);
+      text("atrapadaa", width / 5 * relacionWfondo, height * 0.10 * relacionHfondo);
+    } else {
+      fill(0, 255, 0);
+      text("gano", width / 5 * relacionWfondo, height * 0.10 * relacionHfondo);
+    }
+
+    stroke(0);
+    strokeWeight(4);
+    if (mouseX > width / 2 - 200 && mouseX < width / 2 + 200 &&
+      mouseY > height * 0.40 && mouseY < height * 0.40 + 90) {
+      fill(255, 200, 0);
+    } else {
+      fill(255);
+    }
+    rect(width / 2 - 200, height * 0.40, 400, 90, 15);
+
+    if (mouseX > width / 2 - 200 && mouseX < width / 2 + 200 &&
+      mouseY > height * 0.40 + 120 && mouseY < height * 0.40 + 210) {
+      fill(255, 200, 0);
+    } else {
+      fill(255);
+    }
+    rect(width / 2 - 200, height * 0.40 + 120, 400, 90, 15);
+
+    fill(0);
+    noStroke();
+    textSize(40);
+    text("REINICIAR", width / 2, height * 0.40 + 45);
+    text("VOLVER AL MENU", width / 2, height * 0.40 + 165);
+
+    strokeWeight(1);
     return;
   }
 
   jugador.actualizar();
 
   boolean JugadorChoca = false;
-  for (Obstaculo o : obstaculos) { //pasa por toda la arraylist
-    JugadorChoca = jugador.colisionaObs(o)||JugadorChoca; //si choca jugadorchoca = true
-    if ( jugador.colisionaObs(o)) o.c= color(0);  //le cambia el color
-
-    //println(jugador.pos.x, jugador.pos.y,jugador.ancho, jugador.alto, o.posInicial.x, o.posInicial.y );
+  for (Obstaculo o : obstaculos) {
+    JugadorChoca = jugador.colisionaObs(o)||JugadorChoca;
+    if ( jugador.colisionaObs(o)) o.c= color(0);
   }
-  if (JugadorChoca) jugador.pos.sub(jugador.vel); //saca la velocidad
+  if (JugadorChoca) jugador.pos.sub(jugador.vel);
   jugador.mostrar(JugadorChoca);
 
-  policia.actualizar();
-  policia.mostrar();
-  if (policia.atrapaJugador()) {
-    fin = true;
+  if (nivel == 2) {
+    policia.actualizar();
+    policia.mostrar();
+    if (policia.atrapaJugador()) {
+      fin = true;
+    }
   }
 
-  jesusim.actualizar();
-  jesusim.mostrar();
-  if (jesusim.atrapaJugador()) {
-    fin = true;
+  // jesus aparece solo en el nivel 3
+  if (nivel == 3) {
+    jesusim.actualizar();
+    jesusim.mostrar();
+    if (jesusim.atrapaJugador()) {
+      fin = true;
+    }
   }
+
   for (Obstaculo o : obstaculos) {
     o.mostrar();
   }
-      boolean todasRecolectadas = true;
+
+  boolean todasRecolectadas = true;
   for (Botella b : listaBotellas) {
     b.mostrar();
     b.Recolectar(jugador);
-    
+
     if (!b.recolectada) {
       todasRecolectadas = false;
     }
   }
 
   if (todasRecolectadas && listaBotellas.size() > 0) {
-    gano = true;
-  }
+    if (nivel == 3) {
+      gano = true; // termino el ultimo nivel
+    } else {
+      nivel = nivel + 1; // pasa al siguiente nivel
+      jugador = new Jugador();
+      jesusim = new Jesus();
+      jesusim.ultimoTP = millis();
+      crearBotellas();
+    }
   }
 
+  fill(255);
+  textSize(30);
+  text("Nivel " + nivel, 20, 40);
+}
+void mousePressed() {
+
+  if (nivel == 0) {
+    if (mouseX > width / 2 - 150 && mouseX < width / 2 + 150 &&
+      mouseY > height * 0.55 && mouseY < height * 0.55 + 90) {
+      nivel = 1;
+      jesusim.ultimoTP = millis();
+    }
+  }
+
+  else if (fin || gano) {
+
+     if (mouseX > width / 2 - 200 && mouseX < width / 2 + 200 &&
+      mouseY > height * 0.40 && mouseY < height * 0.40 + 90) {
+      if (gano) nivel = 1;   // <-- linea nueva
+      fin = false;
+      gano = false;
+      jugador = new Jugador();
+      policia = new Policia();
+      jesusim = new Jesus();
+      jesusim.ultimoTP = millis();
+      crearBotellas();
+    }
+    if (mouseX > width / 2 - 200 && mouseX < width / 2 + 200 &&
+      mouseY > height * 0.40 + 120 && mouseY < height * 0.40 + 210) {
+      fin = false;
+      gano = false;
+      jugador = new Jugador();
+      policia = new Policia();
+      jesusim = new Jesus();
+      jesusim.ultimoTP = millis();
+      crearBotellas();
+      nivel = 0;
+    }
+  }
+}
 
 void keyPressed() {
   if (key == 'w' || key == 'W') is_w = true;
