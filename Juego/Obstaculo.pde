@@ -25,9 +25,10 @@ class Obstaculo {
   }
 
   void mostrar() {
-    fill(c);
+    noFill();
+   noStroke();
     rect(posInicial.x, posInicial.y, ancho, alto);
 
-    c = color(255, 0, 255, 40);
+    
   }
 }
