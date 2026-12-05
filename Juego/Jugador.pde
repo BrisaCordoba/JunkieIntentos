@@ -17,7 +17,6 @@ class Jugador {
   }
 
   void actualizar() {
-
     if (is_w) {
       vel.x = 0;
       vel.y = -5;
@@ -51,24 +50,23 @@ class Jugador {
     }
   }
 
-  void mostrar(boolean r) {
-    float IMancho = 65 * relacionWfondo; // tamanio de la imagen del fisura
-    float IMalto = 60 * relacionHfondo;
 
-    float rectoX = (IMancho - ancho) / 2; //calculo para que el rectangulo quede en el medio de la imagen
-    float rectoY = (IMalto- alto) / 2;
+  void mostrar() {
+    float IMancho = 60 * relacionWfondo; 
+    float IMalto = 80 * relacionHfondo;
 
-    image(fisura, pos.x - rectoX, pos.y- rectoY, IMancho, IMalto); // se dibuja el rectangulo en el medio de la imagen
-    //    noFill();
-    //    noStroke();
-    if (r) rect(pos.x, pos.y, ancho, alto);
+    float rectoX = (IMancho - ancho) / 2; 
+    float rectoY = (IMalto - alto) / 2;
+
+    image(fisura, pos.x - rectoX, pos.y - rectoY, IMancho, IMalto); 
   }
 
   boolean colisionaObs(Obstaculo o) {
+ 
     left = pos.x;
     right = pos.x + ancho;
     arriba = pos.y;
-    abajo= pos.y + alto;
+    abajo = pos.y + alto;
 
     o.left = o.posInicial.x;
     o.right = o.posInicial.x + o.ancho;
@@ -79,7 +77,7 @@ class Jugador {
       (left < o.right) &&
       (abajo > o.arriba) &&
       (arriba < o.abajo)) {
-      return  true;
+      return true;
     } else {
       return false;
     }
