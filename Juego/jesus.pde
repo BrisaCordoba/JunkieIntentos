@@ -16,7 +16,7 @@ class Jesus {
   int tiempoEsquive = 0;
 
   int ultimoTP = 0;
-  int tiempoTP = 5000;
+  int tiempoTP = 4000;
 
   Jesus() {
     pos = new PVector(1000 * relacionWfondo, 120 * relacionHfondo);
@@ -66,6 +66,14 @@ class Jesus {
         }
       }
 
+ 
+      if (listoTP && listaParticulas != null) {
+        for (int p = 0; p < 30; p++) {
+        
+          listaParticulas.add(new Particula(pos.x, pos.y, color(150, 150, 150))); 
+        }
+      }
+
       ultimoTP = millis();
     }
 
@@ -109,7 +117,7 @@ class Jesus {
       PVector destino = recorridoJesus.get(indice); // toma el punto actual de recorrido
       objetivoX = destino.x;
       objetivoY = destino.y;
-      vx = 5; // vuelve a la velocidad normal
+      vx = 5; 
     }
 
 
@@ -245,6 +253,11 @@ class Jesus {
     }
     return false;
   }
+
+  void mostrar() {
+    image(jesus, pos.x - ancho/2, pos.y - alto/ 2, ancho, alto);
+  }
+}
 
   void mostrar() {
     image(jesus, pos.x - ancho/2, pos.y - alto/ 2, ancho, alto);
