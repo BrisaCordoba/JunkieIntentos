@@ -12,33 +12,42 @@ class Botella {
 
   Botella() {
     alto = 40 * relacionHfondo;
-    ancho = 35 * relacionWfondo;
+    ancho = 17 * relacionWfondo;
     pos = new PVector(random(0, width), random(0, height));
   }
 
   boolean Recolectar(Jugador j) {
-    if (recolectada) return false;
-    left = pos.x - ancho/2;
-    right = pos.x + ancho /2;
-    high = pos.y - alto / 2;
-    low = pos.y + alto / 2;
+   
+if (recolectada) return false;
+    
 
-    j.left = j.pos.x;
-    j.right = j.pos.x + j.ancho;
-    j.arriba = j.pos.y;
-    j.abajo = j.pos.y + j.alto;
+    left = pos.x - ancho/2;
+    right = pos.x + ancho/2;
+    high = pos.y - alto/2;
+    low = pos.y + alto/2;
+
+
+    float IMancho = 65 * relacionWfondo; 
+    float IMalto = 60 * relacionHfondo;
+    float rectoX = (IMancho - j.ancho) / 2; 
+    float rectoY = (IMalto - j.alto) / 2;
+
+    float margen = 0.7; 
+    j.left = (j.pos.x - rectoX) + (IMancho * (1 - margen) / 2);
+    j.right = j.pos.x - rectoX + IMancho - (IMancho * (1 - margen) / 2);
+    j.arriba = (j.pos.y - rectoY) + (IMalto * (1 - margen) / 2);
+    j.abajo = j.pos.y - rectoY + IMalto - (IMalto * (1 - margen) / 2);
 
     if ((right > j.left) &&
       (left < j.right) &&
       (low > j.arriba) &&
       (high < j.abajo)) {
       recolectada = true;
-      return  true;
+      return true;
     } else {
       return false;
     }
   }
-
 
   void mostrar() {
     if (!recolectada) {
@@ -51,7 +60,7 @@ class Botella {
 }
 void crearBotellas() {
   listaBotellas = new ArrayList <Botella>();
-  int cantidadBotellas = 30;
+  int cantidadBotellas = 25;
   for (int i = 0; i < cantidadBotellas; i++) {
 
     
